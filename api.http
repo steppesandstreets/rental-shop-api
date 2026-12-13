@@ -39,3 +39,27 @@ DELETE http://localhost:8080/api/rooms/4
 
 ### 11. Delete again (expect 404)
 DELETE http://localhost:8080/api/rooms/4
+
+
+### Get all 18 freestyle gear items
+GET http://localhost:8080/api/gear
+
+### Filter by category (SKI_BOOTS, SKIS_BINDINGS, HELMETS, PANTS, TOPS, BEANIES)
+GET http://localhost:8080/api/gear?category=SKIS_BINDINGS
+
+### Rent item #1 (decrements availableQuantity from 3 to 2)
+POST http://localhost:8080/api/gear/1/rent
+
+### Return item #1 (increments availableQuantity back to 3)
+POST http://localhost:8080/api/gear/1/return
+
+### Add a new item
+POST http://localhost:8080/api/gear
+Content-Type: application/json
+
+{
+  "name": "Armada Pipe Cleaner Freestyle Skis + Look Pivot 15",
+  "category": "SKIS_BINDINGS",
+  "dailyRate": 50.00,
+  "totalQuantity": 3
+}
